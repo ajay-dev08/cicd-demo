@@ -12,7 +12,8 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'mvnw.cmd clean package'
+                sh 'chmod +x mvnw'
+                sh './mvnw clean package'
             }
         }
 
@@ -22,7 +23,7 @@ pipeline {
                     def scannerHome = tool 'SonarScanner'
 
                     withSonarQubeEnv('SonarQube') {
-                        bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+                        sh "\"${scannerHome}/bin/sonar-scanner\""
                     }
                 }
             }
@@ -30,7 +31,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Testing completed'
+                sh './mvnw test'
             }
         }
     }
